@@ -24,9 +24,13 @@ export default defineConfig({
     chunkSizeWarningLimit: 1200,
     rollupOptions: {
       output: {
-        manualChunks: {
-          three: ['three', '@react-three/fiber', '@react-three/drei'],
-          vendor: ['react', 'react-dom', 'lenis', 'lucide-react'],
+        manualChunks(id) {
+          if (id.includes('node_modules/three') || id.includes('node_modules/@react-three')) {
+            return 'three'
+          }
+          if (id.includes('node_modules/lenis') || id.includes('node_modules/lucide-react')) {
+            return 'ui'
+          }
         },
       },
     },
