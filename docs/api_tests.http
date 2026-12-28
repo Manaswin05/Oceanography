@@ -1,0 +1,183 @@
+# ============================================================
+# Marine Research Portal — REST API Test File
+# VS Code REST Client / ThunderClient / JetBrains HTTP Client
+# ============================================================
+# Base URL — change if running on a different port
+@base_url = http://127.0.0.1:8000
+
+###
+# ──────────────────────────────────────────
+# SYSTEM
+# ──────────────────────────────────────────
+
+### GET / — API root (model status + endpoint map)
+GET {{base_url}}/
+Accept: application/json
+
+###
+
+### GET /health — Lightweight liveness probe
+GET {{base_url}}/health
+Accept: application/json
+
+###
+# ──────────────────────────────────────────
+# GENOMIC TAXONOMY — Single
+# ──────────────────────────────────────────
+
+### POST /predict — Classify a single DNA sequence (Yellowfin Tuna-like)
+POST {{base_url}}/predict
+Content-Type: application/json
+
+{
+  "sequence": "ATGCCCGATCGATCGATCGAACGTGCTAGCTAGCATCGATCGATCGATCGAATGCCCGATCGATCGATCGAACGT",
+  "filter_id": "sample-001-alpha",
+  "reads": 15000
+}
+
+###
+
+### POST /predict — Short sequence (Actinopterygii clade)
+POST {{base_url}}/predict
+Content-Type: application/json
+
+{
+  "sequence": "GCTAGCATCGATCGATCGATCGATCGAATGCCC",
+  "filter_id": "coral-reef-23",
+  "reads": 8500
+}
+
+###
+
+### POST /predict — High-reads deep-water sample
+POST {{base_url}}/predict
+Content-Type: application/json
+
+{
+  "sequence": "ATGATGATCGATCGATCGAACGTGCTAGCTAGCATCGATCGATCGATCGAATGCCCGATCGATCGATCGAACGTGC",
+  "filter_id": "deep-water-07",
+  "reads": 95000
+}
+
+###
+# ──────────────────────────────────────────
+# GENOMIC TAXONOMY — Batch
+# ──────────────────────────────────────────
+
+### POST /predict/batch — Two sequences in one request
+POST {{base_url}}/predict/batch
+Content-Type: application/json
+
+{
+  "samples": [
+    {
+      "sequence": "ATGCCCGATCGATCGATCGAACGTGCTAGCTAGCATCGATCGATCGATCGA",
+      "filter_id": "sample-001-alpha",
+      "reads": 15000
+    },
+    {
+      "sequence": "GCTAGCTAGCATCGATCGATCGATCGAATGCCCGATCGATCGATCGAACGT",
+      "filter_id": "sample-002-beta",
+      "reads": 12000
+    }
+  ]
+}
+
+###
+# ──────────────────────────────────────────
+# OCEAN CLIMATE
+# ──────────────────────────────────────────
+
+### POST /predict-ocean — Great Barrier Reef (healthy conditions)
+POST {{base_url}}/predict-ocean
+Content-Type: application/json
+
+{
+  "Location": "Great Barrier Reef, Queensland",
+  "Latitude": -18.2871,
+  "Longitude": 147.6992,
+  "SST": 27.4,
+  "pH_Level": 8.12,
+  "Year": 2026,
+  "Month": 7,
+  "Bleaching_Severity": "Low",
+  "Marine_Heatwave": false,
+  "Salinity": 34.8,
+  "Dissolved_Oxygen": 6.8,
+  "Depth": 25.0
+}
+
+###
+
+### POST /predict-ocean — Mediterranean (heat stress scenario)
+POST {{base_url}}/predict-ocean
+Content-Type: application/json
+
+{
+  "Location": "Strait of Sicily",
+  "Latitude": 37.1,
+  "Longitude": 13.4,
+  "SST": 31.8,
+  "pH_Level": 7.95,
+  "Year": 2026,
+  "Month": 8,
+  "Bleaching_Severity": "Severe",
+  "Marine_Heatwave": true,
+  "Salinity": 38.5,
+  "Dissolved_Oxygen": 5.2,
+  "Depth": 15.0
+}
+
+###
+
+### POST /predict-ocean — Arctic cold-water survey
+POST {{base_url}}/predict-ocean
+Content-Type: application/json
+
+{
+  "Location": "Barents Sea",
+  "Latitude": 74.5,
+  "Longitude": 32.0,
+  "SST": 3.2,
+  "pH_Level": 8.18,
+  "Year": 2026,
+  "Month": 3,
+  "Bleaching_Severity": "None",
+  "Marine_Heatwave": false,
+  "Salinity": 33.1,
+  "Dissolved_Oxygen": 9.4,
+  "Depth": 120.0
+}
+
+###
+# ──────────────────────────────────────────
+# COMPUTER VISION
+# ──────────────────────────────────────────
+# NOTE: /analyze-image accepts multipart/form-data.
+# In ThunderClient: Body → Form → add key "file" (type File) + "analysis_type" (type Text).
+# In VS Code REST Client: use the < syntax shown below (adjust the file path).
+
+### POST /analyze-image — taxonomy analysis
+# @name analyze_taxonomy
+POST {{base_url}}/analyze-image
+Content-Type: multipart/form-data; boundary=----Boundary
+
+------Boundary
+Content-Disposition: form-data; name="analysis_type"
+
+taxonomy
+------Boundary
+Content-Disposition: form-data; name="file"; filename="Red_Mullet.png"
+Content-Type: image/png
+
+< ../sample_images/Red_Mullet.png
+------Boundary--
+
+###
+
+### GET /sample-images — list all built-in test images
+GET {{base_url}}/sample-images
+Accept: application/json
+
+###
+

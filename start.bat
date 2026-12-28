@@ -39,9 +39,9 @@ if not exist "node_modules\" (
 echo.
 
 echo [2/3] Checking Python dependencies...
-if not exist "backend_taxonomy\venv\" (
+if not exist "apps\backend\venv\" (
     echo Python virtual environment not found.
-    echo Please run: cd backend_taxonomy ^&^& pip install -r requirements.txt
+    echo Please run: cd apps\backend ^&^& pip install -r requirements.txt
     echo.
 )
 

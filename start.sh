@@ -49,9 +49,9 @@ fi
 echo ""
 
 echo -e "${YELLOW}[2/3] Checking Python dependencies...${NC}"
-if [ ! -d "backend_taxonomy/venv" ] && [ ! -d "backend_taxonomy/.venv" ]; then
+if [ ! -d "apps/backend/venv" ] && [ ! -d "apps/backend/.venv" ]; then
     echo -e "${YELLOW}Python virtual environment not found.${NC}"
-    echo "Please run: cd backend_taxonomy && pip install -r requirements.txt"
+    echo "Please run: cd apps/backend && pip install -r requirements.txt"
     echo ""
 else
     echo -e "${GREEN}Python environment detected.${NC}"

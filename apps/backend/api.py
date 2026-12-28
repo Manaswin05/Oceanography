@@ -3,8 +3,16 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from typing import Optional
+import os
 import numpy as np
 import joblib
+
+# Project root is two levels above this file (apps/backend/ → apps/ → project root)
+_BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(os.path.dirname(_BASE_DIR))
+MODELS_DIR = os.path.join(PROJECT_ROOT, "ml", "models")
+ARTIFACTS_DIR = os.path.join(PROJECT_ROOT, "ml", "artifacts")
+UPLOADS_DIR = os.path.join(PROJECT_ROOT, "uploads")
 
 app = FastAPI(title="Marine Research Portal API")
 
@@ -75,11 +83,11 @@ def load_artifacts():
         # ⛔ TensorFlow import ONLY here
         from tensorflow.keras.models import load_model
 
-        model = load_model("taxonomy_model.h5")
-        kmer_index = joblib.load("artifacts/kmer_index.pkl")
-        le_filter = joblib.load("artifacts/filter_encoder.pkl")
-        scaler_reads = joblib.load("artifacts/reads_scaler.pkl")
-        label_encoders = joblib.load("artifacts/label_encoders.pkl")
+        model = load_model(os.path.join(MODELS_DIR, "taxonomy_model.h5"))
+        kmer_index = joblib.load(os.path.join(ARTIFACTS_DIR, "kmer_index.pkl"))
+        le_filter = joblib.load(os.path.join(ARTIFACTS_DIR, "filter_encoder.pkl"))
+        scaler_reads = joblib.load(os.path.join(ARTIFACTS_DIR, "reads_scaler.pkl"))
+        label_encoders = joblib.load(os.path.join(ARTIFACTS_DIR, "label_encoders.pkl"))
 
 
 def kmer_count(sequence, k):
