@@ -1,30 +1,27 @@
 import React, { useEffect, useState, useCallback } from 'react'
 import { Canvas } from '@react-three/fiber'
 import Lenis from 'lenis'
-import OceanScene from './scene/OceanScene'
-import HUD from './components/HUD'
-import ScrollSections from './components/ScrollSections'
-import CanvasErrorBoundary from './components/CanvasErrorBoundary'
-import {
-  getActiveZone,
-  getTelemetryAtDepth,
-} from './data/oceanData'
-import {
-  scrollState,
-  progressToDepth,
-  depthToProgress,
-} from './state/scrollState'
-import { audioEngine } from './utils/audioEngine'
+import OceanScene from '../scene/OceanScene'
+import HUD from '../components/HUD'
+import ScrollSections from '../components/ScrollSections'
+import CanvasErrorBoundary from '../components/CanvasErrorBoundary'
+import { getActiveZone, getTelemetryAtDepth } from '../data/oceanData'
+import { scrollState, progressToDepth, depthToProgress } from '../state/scrollState'
+import { audioEngine } from '../utils/audioEngine'
 
-export default function App() {
+export default function OceanDescentPage() {
   const [telemetry, setTelemetry] = useState(() => getTelemetryAtDepth(0))
   const [progress, setProgress] = useState(0)
   const [activeZoneId, setActiveZoneId] = useState('surface')
   const [selectedCreature, setSelectedCreature] = useState(null)
   const [audioEnabled, setAudioEnabled] = useState(false)
 
-  // Initialize Lenis smooth scrolling & wire directly to shared scrollState
   useEffect(() => {
+    window.scrollTo(0, 0)
+    scrollState.progress = 0
+    scrollState.smoothProgress = 0
+    scrollState.depth = 0
+
     const lenis = new Lenis({
       duration: 1.45,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -40,7 +37,6 @@ export default function App() {
       scrollState.progress = clamped
       scrollState.velocity = velocity || 0
 
-      // Throttle HUD React updates to ~20fps while 3D camera runs at full 60fps
       const now = performance.now()
       if (now - lastHudUpdate > 48) {
         lastHudUpdate = now
@@ -68,7 +64,6 @@ export default function App() {
     }
   }, [])
 
-  // Gentle mouse parallax tracking
   useEffect(() => {
     const handlePointerMove = (e) => {
       scrollState.mouseX = (e.clientX / window.innerWidth) * 2 - 1
@@ -84,14 +79,14 @@ export default function App() {
   }, [])
 
   const handleToggleAudio = useCallback(() => {
-    const on = audioEngine.toggle()
-    setAudioEnabled(on)
+    setAudioEnabled(audioEngine.toggle())
   }, [])
 
   const handleJumpToZone = useCallback((zone) => {
     const lenis = scrollState.lenis
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
-    const targetProgress = zone.id === 'surface' ? 0 : zone.id === 'hadal' ? 1 : depthToProgress(zone.jumpDepth)
+    const targetProgress =
+      zone.id === 'surface' ? 0 : zone.id === 'hadal' ? 1 : depthToProgress(zone.jumpDepth)
     const targetY = targetProgress * maxScroll
     if (lenis) {
       lenis.scrollTo(targetY, { duration: 1.8 })
@@ -103,7 +98,6 @@ export default function App() {
 
   return (
     <>
-      {/* Fixed 3D React Three Fiber Viewport */}
       <div className="canvas-layer">
         <CanvasErrorBoundary>
           <Canvas
@@ -120,16 +114,13 @@ export default function App() {
         </CanvasErrorBoundary>
       </div>
 
-      {/* Subtle cinematic vignette */}
       <div className="vignette" />
 
-      {/* Lenis Smooth-Scrolled Editorial Layers */}
       <ScrollSections
         onSelectCreature={handleSelectCreature}
         onScrollTo={handleJumpToZone}
       />
 
-      {/* Minimal Live HUD & Creature Field Card */}
       <HUD
         telemetry={telemetry}
         progress={progress}

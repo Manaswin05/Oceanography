@@ -38,6 +38,9 @@ yarn-error.log*
 package-lock.json
 yarn.lock
 
+# Build output
+dist/
+
 # IDE
 .idea/
 *.swp

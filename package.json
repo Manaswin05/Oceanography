@@ -3,17 +3,15 @@
   "version": "1.0.0",
   "description": "Marine Research Portal - Oceanography Analysis Platform",
   "scripts": {
-    "predev": "echo Starting Backend (http://127.0.0.1:8000) and 3D Ocean UI (http://localhost:5173)...",
-    "dev": "concurrently --kill-others --names \"BACKEND,OCEAN-3D\" --prefix-colors \"bgBlue.bold,bgCyan.bold\" \"npm run backend\" \"npm run ocean-3d\"",
+    "predev": "echo Starting Backend (http://127.0.0.1:8000) and Unified Frontend (http://localhost:5173)...",
+    "dev": "concurrently --kill-others --names \"BACKEND,FRONTEND\" --prefix-colors \"bgBlue.bold,bgCyan.bold\" \"npm run backend\" \"npm run frontend\"",
     "start": "npm run dev",
     "backend": "cd apps/backend && python -m uvicorn api:app --reload --host 127.0.0.1 --port 8000",
-    "frontend": "cd apps/frontend-taxonomy && python -m http.server 5500",
-    "ocean-3d": "cd apps/frontend-3d && npm run dev",
-    "ocean-3d:build": "cd apps/frontend-3d && npm run build",
+    "frontend": "cd apps/frontend && npm run dev",
+    "frontend:build": "cd apps/frontend && npm run build",
     "backend-only": "npm run backend",
     "frontend-only": "npm run frontend",
-    "ocean-3d-only": "npm run ocean-3d",
-    "postinstall": "echo Dependencies installed! Run 'npm run dev' to launch Backend + 3D Ocean UI."
+    "postinstall": "echo Dependencies installed! Run 'npm run dev' to launch Backend + Unified Frontend."
   },
   "keywords": [
     "marine",
