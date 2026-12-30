@@ -6,6 +6,11 @@
     "dev": "concurrently --kill-others-on-fail --names \"FLASK,FRONTEND\" --prefix-colors \"bgCyan.bold,bgMagenta.bold\" \"npm run flask\" \"npm run frontend\"",
     "flask": "python app.py",
     "frontend": "npx http-server frontend_taxonomy -p 5500 --cors -o",
+    "backend": "cd backend_taxonomy && python -m uvicorn api:app --reload --host 127.0.0.1 --port 8000",
+    "frontend:react": "cd frontend_react && npm run dev",
+    "frontend:build": "cd frontend_react && npm run build",
+    "frontend:legacy": "cd frontend_taxonomy && python -m http.server 5500",
+    "train:models": "python -u train_fish_classifier.py && python -u train_ocean_model.py && python -u train_taxonomy_model.py",
     "install-py": "pip install -r requirements.txt",
     "setup": "npm install && npm run install-py",
     "start": "npm run dev"
@@ -14,10 +19,16 @@
     "marine",
     "oceanography",
     "flask",
+    "fastapi",
     "yolov8",
     "mobilenetv2",
+    "pytorch",
+    "scikit-learn",
     "opencv",
     "leaflet",
+    "react",
+    "vite",
+    "taxonomy",
     "fish-classification",
     "deep-sea"
   ],
@@ -30,5 +41,9 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/Manaswin05/Oceanography.git"
-  }
+  },
+  "bugs": {
+    "url": "https://github.com/Manaswin05/Oceanography/issues"
+  },
+  "homepage": "https://github.com/Manaswin05/Oceanography#readme"
 }

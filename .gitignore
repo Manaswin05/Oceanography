@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────
-#  OceanVision — .gitignore
+#  OceanVision / Marine Research Portal — .gitignore
 # ─────────────────────────────────────────────────────────
 
 # ── Python ────────────────────────────────────────────────
@@ -35,6 +35,7 @@ desktop.ini
 
 # ── IDEs ─────────────────────────────────────────────────
 .vscode/
+.kiro/
 .idea/
 *.swp
 *.swo
@@ -42,7 +43,10 @@ desktop.ini
 
 # ── Node ─────────────────────────────────────────────────
 node_modules/
+frontend_react/node_modules/
 npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 package-lock.json
 yarn.lock
 
@@ -50,7 +54,9 @@ yarn.lock
 .ipynb_checkpoints/
 notebooks/
 
-# ── Large fish image datasets (training data, not needed at runtime) ──
+# ── Datasets (large files - do not commit) ───────────────
+datasets/
+others/
 Fish_Dataset-20260917T035626Z-1-001/
 Fish_Dataset-20260917T035626Z-1-002/
 Fish_Dataset*.zip
