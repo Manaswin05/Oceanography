@@ -1,40 +1,51 @@
 {
-  "name": "marine-research-portal",
-  "version": "1.0.0",
-  "description": "Marine Research Portal - Oceanography Analysis Platform",
+  "name": "oceanvision",
+  "version": "2.0.0",
+  "description": "OceanVision — AI-powered marine species identification and oceanographic research portal",
   "scripts": {
     "predev": "echo Starting Backend (http://127.0.0.1:8000) and Unified Frontend (http://localhost:5173)...",
     "dev": "concurrently --kill-others --names \"BACKEND,FRONTEND\" --prefix-colors \"bgBlue.bold,bgCyan.bold\" \"npm run backend\" \"npm run frontend\"",
     "start": "npm run dev",
     "backend": "cd apps/backend && python -m uvicorn api:app --reload --host 127.0.0.1 --port 8000",
+    "flask": "python app.py",
     "frontend": "cd apps/frontend && npm run dev",
     "frontend:build": "cd apps/frontend && npm run build",
     "backend-only": "npm run backend",
     "frontend-only": "npm run frontend",
+    "train:models": "python -u train_fish_classifier.py && python -u train_ocean_model.py && python -u train_taxonomy_model.py",
+    "install-py": "pip install -r requirements.txt",
+    "setup": "npm install && npm run install-py",
     "postinstall": "echo Dependencies installed! Run 'npm run dev' to launch Backend + Unified Frontend."
   },
   "keywords": [
     "marine",
     "oceanography",
-    "taxonomy",
-    "research",
+    "flask",
     "fastapi",
-    "machine-learning"
+    "yolov8",
+    "mobilenetv2",
+    "pytorch",
+    "scikit-learn",
+    "opencv",
+    "leaflet",
+    "react",
+    "vite",
+    "taxonomy",
+    "fish-classification",
+    "deep-sea"
   ],
-  "author": "Marine Research Team",
-  "contributors": [
-    "Manaswin05"
-  ],
+  "author": "Manaswin",
   "license": "MIT",
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "concurrently": "^8.2.2",
+    "http-server": "^14.1.1"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/Manaswin05/Oceanography.git"
   },
   "bugs": {
-    "url": "https://github.com/salil-kulkarni-03/Taxonomical_Analysis/issues"
+    "url": "https://github.com/Manaswin05/Oceanography/issues"
   },
   "homepage": "https://github.com/Manaswin05/Oceanography#readme"
 }
