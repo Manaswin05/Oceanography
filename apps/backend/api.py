@@ -108,10 +108,11 @@ app.add_middleware(
 # ─────────────────────────────────────────────────────────────────────────────
 # Paths
 # ─────────────────────────────────────────────────────────────────────────────
+# Project root is two levels above this file (apps/backend/ → apps/ → project root)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.dirname(BASE_DIR)
-MODELS_DIR = os.path.join(PROJECT_ROOT, "models")
-ARTIFACTS_DIR = os.path.join(PROJECT_ROOT, "artifacts")
+PROJECT_ROOT = os.path.dirname(os.path.dirname(BASE_DIR))
+MODELS_DIR = os.path.join(PROJECT_ROOT, "ml", "models")
+ARTIFACTS_DIR = os.path.join(PROJECT_ROOT, "ml", "artifacts")
 SAMPLE_IMAGES_DIR = os.path.join(PROJECT_ROOT, "sample_images")
 
 # Mount sample images for Swagger "Try it" / Postman tests
